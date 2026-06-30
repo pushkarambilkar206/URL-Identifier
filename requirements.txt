@@ -1,0 +1,8 @@
+Flask==3.0.3
+python-dotenv==1.0.1
+google-generativeai==0.7.2
+tldextract==3.6.0
+python-whois==0.9.4
+requests==2.32.4
+python-dateutil==2.9.0.post0
+

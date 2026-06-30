@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart URL Verifier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg"></div>
+  <canvas id="particles"></canvas>
+
+  <main class="container">
+    <header>
+      <h1>Smart URL Verifier</h1>
+      <p class="tagline">Real-time URL Verifier Using AI/ML</p>
+      <p class="project-desc">
+        This project is a real-time Smart URL Verifier that uses AI/ML techniques to classify URLs as safe or malicious. 
+        It analyzes domains, paths, and content patterns to detect phishing or suspicious links. 
+        The system provides instant results with explanations, helping users make safer browsing decisions.
+      </p>
+    </header>
+
+    <!-- Input Section -->
+    <section class="card">
+      <div class="input-row">
+        <input id="urlInput" type="text" placeholder='Enter the URL' aria-label="Enter the URL" />
+        <button id="analyzeBtn">Analyze</button>
+      </div>
+
+      <!-- Retro block-loading bar -->
+      <div id="loadingWrapper" class="loading-wrapper hidden" aria-hidden="true">
+        <div class="loading-label">Analyzing…</div>
+        <div id="blockBar" class="block-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+    </section>
+
+    <!-- Results Card -->
+    <section class="card">
+      <div id="result" class="result hidden">
+        <div class="score-row">
+          <div class="score-badge" id="scoreBadge">--%</div>
+          <div class="verdict" id="verdictText">—</div>
+        </div>
+        <ul id="reasons" class="reasons"></ul>
+
+        <div class="actions">
+          <button id="openOriginalBtn" class="secondary" disabled>
+            Check the Original Web Page
+          </button>
+          <button id="speakBtn" class="speak">🔊 Speak Verdict</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VirusTotal Card -->
+    <section id="virustotalCard" class="card hidden">
+      <h3>🔍 VirusTotal Results</h3>
+      <ul id="virustotalList"></ul>
+    </section>
+
+    <!-- Raw JSON Output -->
+    <section class="card json-output hidden" id="jsonOutputWrapper">
+      <button id="toggleJsonBtn" class="secondary">📂 Show Raw JSON</button>
+      <pre id="jsonOutput"></pre>
+    </section>
+
+    <footer>
+      <small>This website classifies a URL as legitimate or malicious.</small>
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
